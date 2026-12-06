@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "PagePulse B2B Price & Lead Extractor",
+  "version": "1.0.0",
+  "description": "One-click B2B pricing table, SKU/MAP price, email, and social link extractor with CSV/JSON export and Lemon Squeezy Pro licensing.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://api.lemonsqueezy.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PagePulse B2B Extractor"
+  }
+}
