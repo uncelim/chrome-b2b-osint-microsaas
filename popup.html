@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PagePulse B2B Extractor</title>
+  <style>
+    body { font-family: system-ui, sans-serif; width: 340px; margin: 0; padding: 14px; background: #0f172a; color: #f8fafc; }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    .sub { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
+    button { width: 100%; padding: 9px 12px; border: 0; border-radius: 6px; font-weight: 600; cursor: pointer; margin-bottom: 8px; }
+    .primary { background: #10b981; color: #052e16; }
+    .secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .box { background: #1e293b; border-radius: 6px; padding: 10px; font-size: 12px; max-height: 180px; overflow-y: auto; margin-bottom: 10px; white-space: pre-wrap; word-break: break-word; }
+    input { width: 100%; box-sizing: border-box; padding: 7px 9px; border-radius: 6px; border: 1px solid #334155; background: #020617; color: #f8fafc; margin-bottom: 6px; font-size: 12px; }
+    .badge { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 4px; background: #334155; color: #cbd5e1; margin-bottom: 8px; }
+    .pro { background: #065f46; color: #a7f3d0; }
+  </style>
+</head>
+<body>
+  <h1>PagePulse B2B Extractor</h1>
+  <div id="planBadge" class="badge">Free Plan (10 rows / export)</div>
+  <div class="sub">Extract live prices, emails, tables &amp; social links from any page.</div>
+  <button id="scanBtn" class="primary">Scan Current Page</button>
+  <div id="output" class="box">Click "Scan Current Page" to inspect prices, emails &amp; links.</div>
+  <button id="csvBtn" class="secondary" disabled>Export CSV</button>
+  <button id="jsonBtn" class="secondary" disabled>Export JSON</button>
+  <hr style="border-color:#1e293b;margin:10px 0" />
+  <input id="licenseInput" type="text" placeholder="Lemon Squeezy Pro License Key" />
+  <button id="activateBtn" class="secondary">Activate Pro License</button>
+  <script src="popup.js"></script>
+</body>
+</html>
