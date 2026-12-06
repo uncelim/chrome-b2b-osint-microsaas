@@ -1,0 +1,30 @@
+name: Chrome Extension MV3 Validate & Bundle CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate_and_zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate Manifest V3 & JS Syntax
+        run: |
+          node -e '
+            const fs = require("fs");
+            const m = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            if (m.manifest_version !== 3) throw new Error("Not MV3");
+            if (!m.name || !m.version || !m.action?.default_popup) throw new Error("Missing MV3 fields");
+            console.log("MV3 Manifest Valid:", m.name, m.version);
+          '
+          node --check popup.js
+      - name: Package Chrome Web Store ZIP
+        run: zip -r pagepulse-mv3-store-bundle.zip manifest.json popup.html popup.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chrome-web-store-bundle
+          path: pagepulse-mv3-store-bundle.zip
